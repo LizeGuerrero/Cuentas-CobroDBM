@@ -80,19 +80,7 @@ async function handleAccept() {
       username:  username.value,
       password:  password.value,
     })
-    // Iniciar sesión automáticamente
-    auth['_setSession'] || (() => {
-      auth.token = data.token
-      auth.user  = {
-        user_id:    data.user_id,
-        company_id: data.company_id,
-        email:      data.email,
-        full_name:  data.full_name,
-        roles:      data.roles,
-      }
-      localStorage.setItem('token', data.token)
-      localStorage.setItem('user', JSON.stringify(auth.user))
-    })()
+    auth.setSession(data)
     success.value = true
     await perms.load()
     setTimeout(() => router.push('/dashboard'), 1500)

@@ -258,7 +258,11 @@ const editorError  = ref('')
 const editorSaving = ref(false)
 const bodyTextarea = ref<HTMLTextAreaElement | null>(null)
 
-const editorForm = ref({
+const editorForm = ref<{
+  name: string; doc_type: string;
+  body: string; legal_text: string;
+  is_default: boolean;
+}>({
   name: '', doc_type: 'honorarios',
   body: DEFAULT_BODY, legal_text: DEFAULT_LEGAL,
   is_default: false,
@@ -271,7 +275,7 @@ const previewText = computed(() => {
   text = text.replace('{{texto_legal}}', editorForm.value.legal_text || '')
   // Luego el resto de variables con datos de ejemplo
   for (const [key, val] of Object.entries(PREVIEW_VARS)) {
-    if (key !== '{{texto_legal}}') text = text.replaceAll(key, val)
+    if (key !== '{{texto_legal}}') text = text.split(key).join(val)
   }
   return text
 })

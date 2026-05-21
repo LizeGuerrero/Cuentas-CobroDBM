@@ -50,5 +50,5 @@ export const useAuthStore = defineStore('auth', () => {
     localStorage.removeItem('user')
   }
 
-  return { token, user, isAuthenticated, isMaster, login, loginGoogle, logout }
+  return { token, user, isAuthenticated, isMaster, login, loginGoogle, logout, setSession: _setSession }
 })
