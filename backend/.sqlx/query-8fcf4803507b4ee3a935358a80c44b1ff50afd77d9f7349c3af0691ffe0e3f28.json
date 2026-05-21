@@ -1,0 +1,46 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT at.id, at.name, at.description, at.active,\n                  COUNT(ca.id) AS cuentas_count\n           FROM account_types at\n           LEFT JOIN charge_accounts ca ON ca.account_type_id = at.id\n           WHERE at.company_id = $1\n           GROUP BY at.id, at.name, at.description, at.active\n           ORDER BY at.name",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 2,
+        "name": "description",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "active",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 4,
+        "name": "cuentas_count",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      false,
+      null
+    ]
+  },
+  "hash": "8fcf4803507b4ee3a935358a80c44b1ff50afd77d9f7349c3af0691ffe0e3f28"
+}

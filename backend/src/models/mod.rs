@@ -1,0 +1,11 @@
+pub mod audit_log;
+pub mod charge_account;
+pub mod tercero;
+pub mod company;
+pub mod consecutive;
+pub mod invitation;
+pub mod legal_template;
+pub mod payment_method;
+pub mod permission;
+pub mod role;
+pub mod user;

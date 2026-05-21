@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT EXISTS(\n            SELECT 1\n            FROM user_roles ur\n            JOIN role_permissions rp ON rp.role_id = ur.role_id\n            WHERE ur.user_id = $1 AND rp.force_auto_date = TRUE\n        ) AS \"exists!\"\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "exists!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "b743e7f3bdf25330e1ca5a962ca16d8049aedbe3f0221bfc8e9a2a8a7108d60a"
+}

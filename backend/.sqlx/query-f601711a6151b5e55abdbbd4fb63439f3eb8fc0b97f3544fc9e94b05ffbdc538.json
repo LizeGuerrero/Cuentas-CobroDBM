@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO consecutives (company_id, doc_type, prefix, current_number, padding)\n           VALUES ($1,'honorarios','CC',0,6),\n                  ($1,'servicios','CS',0,6),\n                  ($1,'bienes','CB',0,6),\n                  ($1,'arrendamientos','CA',0,6)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "f601711a6151b5e55abdbbd4fb63439f3eb8fc0b97f3544fc9e94b05ffbdc538"
+}

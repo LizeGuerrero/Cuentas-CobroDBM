@@ -1,0 +1,14 @@
+pub mod account_types;
+pub mod auth;
+pub mod charge_accounts;
+pub mod terceros;
+pub mod companies;
+pub mod consecutives;
+pub mod documents;
+pub mod invitations;
+pub mod payment_methods;
+pub mod permissions;
+pub mod reports;
+pub mod roles;
+pub mod templates;
+pub mod users;

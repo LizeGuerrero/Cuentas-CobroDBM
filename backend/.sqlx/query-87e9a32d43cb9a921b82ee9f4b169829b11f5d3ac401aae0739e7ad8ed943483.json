@@ -1,0 +1,46 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT ca.consecutive, cl.full_name AS tercero_name,\n               ca.amount::float8 AS amount, ca.status::text AS status,\n               ca.issue_date::text AS issue_date\n        FROM charge_accounts ca\n        JOIN terceros cl ON cl.id = ca.tercero_id\n        WHERE ca.company_id = $1\n        ORDER BY ca.created_at DESC\n        LIMIT 10\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "consecutive",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 1,
+        "name": "tercero_name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 2,
+        "name": "amount",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 3,
+        "name": "status",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "issue_date",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "87e9a32d43cb9a921b82ee9f4b169829b11f5d3ac401aae0739e7ad8ed943483"
+}

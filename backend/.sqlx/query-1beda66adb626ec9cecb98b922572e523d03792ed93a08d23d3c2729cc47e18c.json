@@ -1,0 +1,47 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO consecutives (company_id, doc_type, prefix, current_number, padding, reset_yearly, year_ref)\n                   VALUES ($1, $2, 'CC', 0, 6, false, EXTRACT(YEAR FROM NOW())::int)\n                   RETURNING prefix, current_number, padding, reset_yearly, year_ref",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "prefix",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 1,
+        "name": "current_number",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 2,
+        "name": "padding",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 3,
+        "name": "reset_yearly",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 4,
+        "name": "year_ref",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Varchar"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "1beda66adb626ec9cecb98b922572e523d03792ed93a08d23d3c2729cc47e18c"
+}

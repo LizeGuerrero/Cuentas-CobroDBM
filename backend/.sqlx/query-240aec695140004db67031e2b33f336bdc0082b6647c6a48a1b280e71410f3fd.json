@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO account_types (company_id, name, description) VALUES\n           ($1,'Honorarios profesionales','Servicios profesionales independientes'),\n           ($1,'Prestación de servicios', 'Servicios generales o técnicos'),\n           ($1,'Compra de bienes',        'Adquisición de productos o materiales'),\n           ($1,'Arrendamiento',           'Pago de alquiler de bienes muebles o inmuebles')",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "240aec695140004db67031e2b33f336bdc0082b6647c6a48a1b280e71410f3fd"
+}

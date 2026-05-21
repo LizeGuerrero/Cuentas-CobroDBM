@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO payment_methods (company_id, name) VALUES\n           ($1,'Efectivo'),($1,'Transferencia bancaria'),\n           ($1,'Cheque'),  ($1,'Crédito (pendiente de pago)')",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "d27ad3c375c1c51c235a2644873c21b0cffc7c468a4648a3a3c7ca1895f659ab"
+}

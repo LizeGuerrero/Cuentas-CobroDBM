@@ -1,0 +1,173 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT\n               ca.consecutive,\n               ca.issue_date,\n               ca.concept,\n               ca.amount::text              AS \"amount!\",\n               COALESCE(ca.subtotal::text, ca.amount::text) AS \"subtotal!\",\n               COALESCE(ca.retencion_pct::text, '0')        AS \"retencion_pct!\",\n               COALESCE(ca.retencion_valor::text, '0')      AS \"retencion_valor!\",\n               COALESCE(ca.total::text, ca.amount::text)    AS \"total!\",\n               ca.amount_words,\n               ca.status::text              AS \"status!\",\n               ca.doc_type::text            AS \"doc_type!\",\n               COALESCE(ca.notes,'')        AS \"notes!\",\n               COALESCE(ca.payment_type,'contado') AS \"payment_type!\",\n               ca.due_date,\n               co.name                      AS company_name,\n               co.nit                       AS company_nit,\n               COALESCE(co.address,'')      AS \"company_address!\",\n               COALESCE(co.phone,'')        AS \"company_phone!\",\n               t.full_name                  AS tercero_name,\n               t.id_type||' '||t.id_number  AS \"tercero_nit!\",\n               COALESCE(t.phone,'')         AS \"tercero_phone!\",\n               COALESCE(t.address,'')       AS \"tercero_address!\",\n               COALESCE(pm.name,'No especificada') AS \"payment_method!\",\n               u.full_name                  AS user_name,\n               COALESCE(lt.body,'')         AS \"template_body!\",\n               COALESCE(lt.legal_text,'')   AS \"legal_text!\"\n           FROM charge_accounts ca\n           JOIN companies  co ON co.id = ca.company_id\n           JOIN terceros   t  ON t.id  = ca.tercero_id\n           JOIN users      u  ON u.id  = ca.user_id\n           LEFT JOIN payment_methods  pm ON pm.id = ca.payment_method_id\n           LEFT JOIN legal_templates  lt ON lt.id = ca.template_id\n           WHERE ca.id = $1 AND ca.company_id = $2",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "consecutive",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 1,
+        "name": "issue_date",
+        "type_info": "Date"
+      },
+      {
+        "ordinal": 2,
+        "name": "concept",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "amount!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "subtotal!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "retencion_pct!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 6,
+        "name": "retencion_valor!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 7,
+        "name": "total!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 8,
+        "name": "amount_words",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 9,
+        "name": "status!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 10,
+        "name": "doc_type!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 11,
+        "name": "notes!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 12,
+        "name": "payment_type!",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 13,
+        "name": "due_date",
+        "type_info": "Date"
+      },
+      {
+        "ordinal": 14,
+        "name": "company_name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 15,
+        "name": "company_nit",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 16,
+        "name": "company_address!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 17,
+        "name": "company_phone!",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 18,
+        "name": "tercero_name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 19,
+        "name": "tercero_nit!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 20,
+        "name": "tercero_phone!",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 21,
+        "name": "tercero_address!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 22,
+        "name": "payment_method!",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 23,
+        "name": "user_name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 24,
+        "name": "template_body!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 25,
+        "name": "legal_text!",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      null,
+      null,
+      null,
+      null,
+      null,
+      false,
+      null,
+      null,
+      null,
+      null,
+      true,
+      false,
+      false,
+      null,
+      null,
+      false,
+      null,
+      null,
+      null,
+      null,
+      false,
+      null,
+      null
+    ]
+  },
+  "hash": "6c9bd63e7ca6beeeb9b3f43202f1bc76306078b63c0a9bf6d1055cf9e61a810b"
+}

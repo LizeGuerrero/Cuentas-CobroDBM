@@ -1,0 +1,190 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE charge_accounts SET\n               concept          = COALESCE($1, concept),\n               amount           = COALESCE($2, amount),\n               amount_words     = COALESCE($3, amount_words),\n               payment_method_id= COALESCE($4, payment_method_id),\n               notes            = COALESCE($5, notes),\n               issue_date       = COALESCE($6, issue_date)\n           WHERE id=$7 AND company_id=$8\n           RETURNING id, company_id, user_id, tercero_id, template_id, payment_method_id,\n               consecutive, doc_type AS \"doc_type: _\", concept,\n               amount, amount_words, issue_date, status AS \"status: _\",\n               notes, payment_type, due_date, paid_date,\n               subtotal, retencion_pct, retencion_valor, retencion_tarifa_id, total,\n               created_at, updated_at",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "company_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "user_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 3,
+        "name": "tercero_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 4,
+        "name": "template_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 5,
+        "name": "payment_method_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 6,
+        "name": "consecutive",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 7,
+        "name": "doc_type: _",
+        "type_info": {
+          "Custom": {
+            "name": "account_doc_type",
+            "kind": {
+              "Enum": [
+                "servicios",
+                "bienes",
+                "honorarios",
+                "arrendamientos"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "concept",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 9,
+        "name": "amount",
+        "type_info": "Numeric"
+      },
+      {
+        "ordinal": 10,
+        "name": "amount_words",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 11,
+        "name": "issue_date",
+        "type_info": "Date"
+      },
+      {
+        "ordinal": 12,
+        "name": "status: _",
+        "type_info": {
+          "Custom": {
+            "name": "account_status",
+            "kind": {
+              "Enum": [
+                "pendiente",
+                "pagada",
+                "anulada"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "ordinal": 13,
+        "name": "notes",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 14,
+        "name": "payment_type",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 15,
+        "name": "due_date",
+        "type_info": "Date"
+      },
+      {
+        "ordinal": 16,
+        "name": "paid_date",
+        "type_info": "Date"
+      },
+      {
+        "ordinal": 17,
+        "name": "subtotal",
+        "type_info": "Numeric"
+      },
+      {
+        "ordinal": 18,
+        "name": "retencion_pct",
+        "type_info": "Numeric"
+      },
+      {
+        "ordinal": 19,
+        "name": "retencion_valor",
+        "type_info": "Numeric"
+      },
+      {
+        "ordinal": 20,
+        "name": "retencion_tarifa_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 21,
+        "name": "total",
+        "type_info": "Numeric"
+      },
+      {
+        "ordinal": 22,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 23,
+        "name": "updated_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Numeric",
+        "Text",
+        "Uuid",
+        "Text",
+        "Date",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false
+    ]
+  },
+  "hash": "91382a9ffa0193a79b530a80ab4521fa3c3d4bf102e9cd1cdd88c8f92fea07ec"
+}

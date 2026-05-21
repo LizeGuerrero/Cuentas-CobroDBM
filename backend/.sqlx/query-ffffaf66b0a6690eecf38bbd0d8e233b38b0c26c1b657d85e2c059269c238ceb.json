@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT payment_method_id FROM user_payment_methods WHERE user_id=$1 AND is_default=true",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "payment_method_id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "ffffaf66b0a6690eecf38bbd0d8e233b38b0c26c1b657d85e2c059269c238ceb"
+}

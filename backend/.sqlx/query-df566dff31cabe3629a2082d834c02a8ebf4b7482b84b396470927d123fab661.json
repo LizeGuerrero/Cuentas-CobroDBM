@@ -1,0 +1,50 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id, doc_type, descripcion, porcentaje, base_minima_uvt, vigente\n             FROM retencion_tarifas WHERE vigente=true ORDER BY doc_type, porcentaje",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "doc_type",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 2,
+        "name": "descripcion",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 3,
+        "name": "porcentaje",
+        "type_info": "Numeric"
+      },
+      {
+        "ordinal": 4,
+        "name": "base_minima_uvt",
+        "type_info": "Numeric"
+      },
+      {
+        "ordinal": 5,
+        "name": "vigente",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "df566dff31cabe3629a2082d834c02a8ebf4b7482b84b396470927d123fab661"
+}

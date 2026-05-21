@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE invitations SET status='cancelled'\n         WHERE email=$1 AND company_id=$2 AND status='pending'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "dd19341d8917ca546e620bde592acaebb4765634e45afaa94051968fbc696fca"
+}

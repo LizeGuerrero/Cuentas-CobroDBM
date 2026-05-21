@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO tercero_consecutivos (company_id, tercero_id, current_number)\n                   VALUES ($1, $2, 1)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "0e0c414d1686ca6016aaf0389a9b08fb9b531b9af50c8d15d136c656e4e090f7"
+}

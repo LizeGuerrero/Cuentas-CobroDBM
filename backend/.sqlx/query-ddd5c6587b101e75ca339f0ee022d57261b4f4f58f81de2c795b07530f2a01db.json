@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT EXISTS(\n            SELECT 1\n            FROM user_roles ur\n            JOIN roles r ON r.id = ur.role_id\n            LEFT JOIN role_permissions rp ON rp.role_id = ur.role_id\n            LEFT JOIN permissions p ON p.id = rp.permission_id\n            WHERE ur.user_id = $1\n              AND (r.is_master = TRUE OR p.code = $2)\n        ) AS \"exists!\"\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "exists!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "ddd5c6587b101e75ca339f0ee022d57261b4f4f58f81de2c795b07530f2a01db"
+}

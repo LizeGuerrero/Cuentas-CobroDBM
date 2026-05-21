@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO pending_registrations\n               (username, email, password_hash, whatsapp, verify_code, expires_at)\n           VALUES ($1,$2,$3,$4,$5, NOW() + INTERVAL '30 minutes')\n           ON CONFLICT (email) DO UPDATE\n           SET username=EXCLUDED.username, password_hash=EXCLUDED.password_hash,\n               verify_code=EXCLUDED.verify_code, expires_at=EXCLUDED.expires_at",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Varchar",
+        "Varchar",
+        "Text",
+        "Varchar",
+        "Varchar"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "5add298a95c13609ac70e9bef800920327aa1e02179752c71b98a9eb9a54cd3f"
+}

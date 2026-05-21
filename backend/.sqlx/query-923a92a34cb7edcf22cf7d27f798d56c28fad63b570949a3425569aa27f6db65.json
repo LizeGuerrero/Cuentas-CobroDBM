@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            INSERT INTO role_permissions (role_id, permission_id)\n            SELECT $1, id FROM permissions WHERE code = $2\n            ON CONFLICT DO NOTHING\n            ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "923a92a34cb7edcf22cf7d27f798d56c28fad63b570949a3425569aa27f6db65"
+}

@@ -1,0 +1,103 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO terceros\n               (company_id, full_name, id_type, id_number, address, phone, email,\n                regimen, es_declarante, ciudad)\n           VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)\n           ON CONFLICT (company_id, id_type, id_number)\n           DO UPDATE SET\n               full_name     = EXCLUDED.full_name,\n               address       = EXCLUDED.address,\n               phone         = EXCLUDED.phone,\n               email         = EXCLUDED.email,\n               regimen       = EXCLUDED.regimen,\n               es_declarante = EXCLUDED.es_declarante,\n               ciudad        = EXCLUDED.ciudad\n           RETURNING id, company_id, full_name, id_type, id_number, address, phone, email,\n                     regimen, es_declarante, ciudad, created_at, updated_at",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "company_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "full_name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 3,
+        "name": "id_type",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 4,
+        "name": "id_number",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 5,
+        "name": "address",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 6,
+        "name": "phone",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 7,
+        "name": "email",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 8,
+        "name": "regimen",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 9,
+        "name": "es_declarante",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 10,
+        "name": "ciudad",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 11,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 12,
+        "name": "updated_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Varchar",
+        "Varchar",
+        "Varchar",
+        "Text",
+        "Varchar",
+        "Varchar",
+        "Varchar",
+        "Bool",
+        "Varchar"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false
+    ]
+  },
+  "hash": "d914b8702975e44e08a5c68e81b448f84256a1cbbd1479a0148fde8a4de29c0e"
+}

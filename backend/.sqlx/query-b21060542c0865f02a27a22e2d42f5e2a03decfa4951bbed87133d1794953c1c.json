@@ -1,0 +1,70 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT * FROM consecutives WHERE company_id = $1 ORDER BY doc_type",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "company_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "doc_type",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 3,
+        "name": "prefix",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 4,
+        "name": "current_number",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 5,
+        "name": "padding",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 6,
+        "name": "reset_yearly",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 7,
+        "name": "year_ref",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 8,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "b21060542c0865f02a27a22e2d42f5e2a03decfa4951bbed87133d1794953c1c"
+}

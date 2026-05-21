@@ -1,0 +1,53 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id, prefix, current_number, padding, reset_yearly, year_ref\n           FROM consecutives\n           WHERE company_id = $1 AND doc_type = $2\n           FOR UPDATE",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "prefix",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 2,
+        "name": "current_number",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 3,
+        "name": "padding",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 4,
+        "name": "reset_yearly",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 5,
+        "name": "year_ref",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "9fbcf8ea970382cb12dc476402450b07d89770f0763e8777b6091e505c4cfd5c"
+}

@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM pending_registrations WHERE LOWER(email)=$1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "619efb5a5f55be5ba68d664b48644d4827b9e1035441056af2686bb599becb9f"
+}

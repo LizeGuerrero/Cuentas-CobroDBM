@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE legal_templates SET is_default = false\n             WHERE company_id = $1 AND doc_type = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "240e68778409ce03ec42e20b27cd3fea0b78756892a27877b3735672948994ab"
+}

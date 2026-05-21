@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE consecutives SET current_number = $1\n             WHERE company_id = $2 AND doc_type = $3",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int4",
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "21db61b64511201aa27a0941e19a7318b5f0cea53795bdb63d87ce3e38cb6093"
+}

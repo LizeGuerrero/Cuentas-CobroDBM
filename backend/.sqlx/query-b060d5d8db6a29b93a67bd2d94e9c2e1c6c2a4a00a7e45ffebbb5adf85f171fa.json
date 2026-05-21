@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO legal_templates\n               (company_id, name, doc_type, body, legal_text, is_default)\n           VALUES ($1,'Plantilla general','honorarios',$2,$3,true)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "b060d5d8db6a29b93a67bd2d94e9c2e1c6c2a4a00a7e45ffebbb5adf85f171fa"
+}

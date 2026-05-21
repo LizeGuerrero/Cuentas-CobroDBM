@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM charge_accounts WHERE id=$1 AND company_id=$2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "cab348e6b53c89c92826c50b0f592c744dbd503cbd33d71abce1c3e00c0e38e6"
+}

@@ -1,0 +1,46 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT cc.tercero_id, cc.current_number,\n                  cl.full_name AS tercero_name,\n                  cl.id_type, cl.id_number\n           FROM tercero_consecutivos cc\n           JOIN terceros cl ON cl.id = cc.tercero_id\n           WHERE cc.company_id = $1\n           ORDER BY cl.full_name",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "tercero_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "current_number",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 2,
+        "name": "tercero_name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 3,
+        "name": "id_type",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 4,
+        "name": "id_number",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "251e49f388d22ac7455dba421bc849b95ebc1a4f0c7d8ee6c2d9e1fd06f668f7"
+}

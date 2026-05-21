@@ -1,0 +1,40 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT pm.id, pm.name, pm.description, upm.is_default\n        FROM user_payment_methods upm\n        JOIN payment_methods pm ON pm.id = upm.payment_method_id\n        WHERE upm.user_id = $1 AND pm.active = true\n        ORDER BY upm.is_default DESC, pm.name\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 2,
+        "name": "description",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "is_default",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      false
+    ]
+  },
+  "hash": "b1106809f5c3061a74a020275bed3f4ef623f6faec1c6a245b6a3dfc04fe407b"
+}

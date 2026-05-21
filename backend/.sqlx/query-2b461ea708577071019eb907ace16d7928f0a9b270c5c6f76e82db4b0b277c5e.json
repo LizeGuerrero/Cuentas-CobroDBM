@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO user_payment_methods (user_id, payment_method_id, is_default)\n        VALUES ($1, $2, $3)\n        ON CONFLICT (user_id, payment_method_id) DO UPDATE SET is_default = EXCLUDED.is_default\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Bool"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "2b461ea708577071019eb907ace16d7928f0a9b270c5c6f76e82db4b0b277c5e"
+}
