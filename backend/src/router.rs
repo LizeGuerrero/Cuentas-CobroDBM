@@ -20,17 +20,18 @@ pub fn build(pool: PgPool, cfg: Config) -> Router {
 
     // CORS: permite el origen del frontend (Vercel en prod, localhost en dev)
     let cors = CorsLayer::new()
-        .allow_origin(
-            cfg.frontend_url
-                .parse::<HeaderValue>()
-                .unwrap_or_else(|_| HeaderValue::from_static("http://localhost:5173")),
-        )
-        .allow_methods([
-            Method::GET, Method::POST, Method::PUT,
-            Method::PATCH, Method::DELETE, Method::OPTIONS,
-        ])
-        .allow_headers(tower_http::cors::Any)
-        .allow_credentials(false);
+         .allow_origin(tower_http::cors::AllowOrigin::predicate(
+        |origin: &HeaderValue, _| {
+            let o = origin.to_str().unwrap_or("");
+            o.ends_with(".vercel.app") || o == "http://localhost:5173"
+        }
+    ))
+    .allow_methods([
+        Method::GET, Method::POST, Method::PUT,
+        Method::PATCH, Method::DELETE, Method::OPTIONS,
+    ])
+    .allow_headers(tower_http::cors::Any)
+    .allow_credentials(false);
 
     Router::new()
         // ── Auth ─────────────────────────────────────────────
